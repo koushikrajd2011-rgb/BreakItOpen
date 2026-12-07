@@ -1,70 +1,88 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Finger+Paint&family=Orbitron:wght@400..900&family=Pixelify+Sans:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 * { box-sizing: border-box; }
-body { margin: 0; overflow: hidden; background: #172b43; font-family: Bitcount Grid Double, sans-serif; }
-button { font: inherit; cursor: pointer; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #172b43;
+  font-family: 'Press Start 2P', monospace;
+}
+
+button { font-family: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 
 .game {
+  position: relative;
   width: min(100vw, 100vh);
   height: min(100vw, 100vh);
   margin: auto;
-  position: relative;
   overflow: hidden;
-  background: #86badd;
+  background: #79bde9;
 }
 
 .intro {
   position: absolute;
   inset: 0;
-  z-index: 10;
   display: grid;
   place-items: center;
+  z-index: 10;
   background: url("artworks/island.png") center/cover;
 }
 
-.logo-button { border: 0; background: none; animation: logo 2s ease-in-out infinite; }
-.logo-button img { width: min(85vw, 650px); }
-.logo-button:hover { animation: logoHover .45s ease-in-out infinite; }
-
-@keyframes logo {
-  0%,100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-18px) rotate(2deg); }
+.logo-button {
+  border: 0;
+  background: none;
 }
-@keyframes logoHover {
-  to { transform: scale(1.08) rotate(4deg); }
+
+.logo-button img {
+  width: min(90vw, 700px);
 }
 
 .scene {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   background: url("artworks/island.png") center/cover;
   filter: saturate(1.08) contrast(1.03);
 }
 
 .game-header {
   position: absolute;
-  z-index: 4;
-  top: 16px;
+  top: 18px;
   left: 20px;
   right: 20px;
+  z-index: 4;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.level-info { color: white; font-size: 22px; font-weight: 700; text-shadow: 2px 3px #35475e; }
-.game-controls { display: flex; gap: 12px; }
+.level-info {
+  color: white;
+  font-size: 12px;
+  text-shadow: 2px 2px #26364b;
+}
+
+.game-controls {
+  display: flex;
+  gap: 12px;
+}
 
 .control-button {
-  width: 64px;
-  height: 64px;
-  transition: transform .15s;
+  width: 68px;
+  height: 68px;
+  padding: 5px;
+  border: 3px solid #172333;
+  border-radius: 12px;
+  background: #34445a;
 }
-.control-button:hover { transform: translateY(-4px) scale(1.05); }
-.control-button img { width: 100%; height: 100%; object-fit: contain; }
+
+.control-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
 .target-area {
   position: absolute;
@@ -72,38 +90,63 @@ button { font: inherit; cursor: pointer; }
   display: grid;
   place-items: center;
 }
-.target { max-width: 78%; max-height: 100%; object-fit: contain; }
+
+.target {
+  max-width: 78%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 
 .weapon-dock {
   position: absolute;
   z-index: 5;
-  bottom: 2.5%;
+  bottom: 2%;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   justify-content: center;
   gap: 8px;
-  width: 96%;
+  width: 97%;
 }
 
 .weapon-button {
   width: 16%;
-  max-width: 100px;
+  max-width: 105px;
   aspect-ratio: 1;
-  padding: 8px;
+  padding: 7px;
   border: 0;
   background: url("artworks/box.png") center/100% 100% no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 3px;
-  transition: transform .15s;
+  gap: 4px;
 }
-.weapon-button:hover:not(:disabled) { transform: translateY(-8px) rotate(-3deg); }
-.weapon-button img { width: 72%; height: 68%; object-fit: contain; }
-.weapon-button span { color: white; font-size: clamp(8px, 1.2vw, 12px); font-weight: 700; text-shadow: 1px 2px #172333; }
-.weapon-button:disabled { opacity: .35; filter: grayscale(1); }
+
+.weapon-button img {
+  width: 72%;
+  height: 68%;
+  object-fit: contain;
+}
+
+.weapon-button span {
+  color: white;
+  font-size: 7px;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 1px 2px #172333;
+}
+
+.weapon-button:disabled {
+  opacity: .35;
+  filter: grayscale(1);
+}
 
 .dialogue {
   position: absolute;
@@ -111,76 +154,48 @@ button { font: inherit; cursor: pointer; }
   bottom: 18%;
   left: 50%;
   transform: translateX(-50%);
+  width: 82%;
   min-height: 100px;
-  padding: 18px 28px;
+  padding: 20px 28px;
   border: 0;
   background: url("artworks/texbox.png") center/100% 100% no-repeat;
   color: #25232b;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 10px;
+  line-height: 2;
+  text-align: left;
 }
-.dialogue img { display: none; }
-.dialogue-text { display: block; }
 
-.effects { position: absolute; inset: 0; pointer-events: none; }
-.attack-effect {
-  position: absolute;
-  width: 60%;
-  height: 65%;
-  left: 50%;
-  top: 45%;
-  object-fit: contain;
-  transform: translate(-50%, -50%);
-  animation: impact .5s ease-out;
-}
-.dyna-flight {
-  position: absolute;
-  width: 90px;
-  left: 50%;
-  top: 70%;
-  transform: translate(-50%, -50%);
-  animation: dynaFly .7s ease-in forwards;
-}
-@keyframes dynaFly {
-  to { top: 43%; transform: translate(-50%, -50%) rotate(360deg) scale(.7); }
-}
-@keyframes impact {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-}
-.shake { animation: shake .35s; }
-@keyframes shake {
-  25% { transform: translateX(-8px); }
-  50% { transform: translateX(8px); }
-  75% { transform: translateX(-5px); }
-}
+.dialogue img { display: none; }
+
+.dialogue-text { display: block; }
 
 .pause-menu, .game-complete {
   position: absolute;
   inset: 0;
   z-index: 12;
-  background: #172333dd;
-  color: white;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 20px;
+  background: #172333e8;
+  color: white;
+  font-size: 12px;
 }
+
 .pause-menu button, .game-complete button {
-  min-width: 170px;
-  padding: 14px 25px;
+  min-width: 190px;
+  padding: 18px;
   border: 3px solid #111722;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #40516b;
   color: white;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 10px;
 }
 
 @media (max-width: 600px) {
-  .weapon-dock { gap: 2px; width: 99%; }
+  .weapon-dock { gap: 2px; }
   .weapon-button { padding: 3px; }
-  .weapon-button span { font-size: 8px; }
-  .control-button { width: 52px; height: 52px; }
+  .weapon-button span { font-size: 5px; }
+  .control-button { width: 54px; height: 54px; }
 }

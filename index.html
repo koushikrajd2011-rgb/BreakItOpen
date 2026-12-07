@@ -13,7 +13,7 @@
         </button>
     </section>
 
-    <header class="game-header" id="gameHeader" hidden>
+    <header class="game-header" id="gameHeader">
         <div class="level-info">
             <span id="stageName">THE BUILDING</span>
         </div>
@@ -22,6 +22,7 @@
             <button class="control-button" id="pauseButton">
                 <img src="artworks/pause.png" alt="Pause">
             </button>
+
             <button class="control-button" id="restartButton">
                 <img src="artworks/restart.png" alt="Restart">
             </button>
@@ -43,36 +44,44 @@
         <div class="effects" id="effects"></div>
     </main>
 
-    <nav class="weapon-dock" id="weaponDock" hidden>
+    <nav class="weapon-dock" id="weaponDock" aria-label="Weapons">
+
         <button class="weapon-button" data-weapon="bomb">
-            <img src="artworks/dynamites.png" alt="">
+            <img class="weapon-box" src="artworks/box.png" alt="">
+            <img class="weapon-icon" src="artworks/dynamites.png" alt="Bomb">
             <span>Bomb</span>
         </button>
 
         <button class="weapon-button" data-weapon="timer">
-            <img src="artworks/timebomb.png" alt="">
+            <img class="weapon-box" src="artworks/box.png" alt="">
+            <img class="weapon-icon" src="artworks/timebomb.png" alt="Timer bomb">
             <span>Timer</span>
         </button>
 
         <button class="weapon-button" data-weapon="magic">
-            <img src="artworks/magicdyna 1.png" alt="">
+            <img class="weapon-box" src="artworks/box.png" alt="">
+            <img class="weapon-icon" src="artworks/magicdyna 1.png" alt="Magic Dyna">
             <span>Magic Dyna</span>
         </button>
 
         <button class="weapon-button" data-weapon="hammer">
-            <img src="artworks/hammer.png" alt="">
+            <img class="weapon-box" src="artworks/box.png" alt="">
+            <img class="weapon-icon" src="artworks/hammer.png" alt="Hammer">
             <span>Hammer</span>
         </button>
 
         <button class="weapon-button" data-weapon="trident">
-            <img src="artworks/trident.png" alt="">
+            <img class="weapon-box" src="artworks/box.png" alt="">
+            <img class="weapon-icon" src="artworks/trident.png" alt="Trident">
             <span>Trident</span>
         </button>
 
         <button class="weapon-button" data-weapon="dragon">
-            <img src="artworks/dragon.png" alt="">
+            <img class="weapon-box" src="artworks/box.png" alt="">
+            <img class="weapon-icon" src="artworks/dragon.png" alt="Dragon">
             <span>Dragon</span>
         </button>
+
     </nav>
 
     <button class="dialogue" id="dialogue" hidden>

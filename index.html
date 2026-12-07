@@ -5,8 +5,93 @@
     </head>
     <body>
 
-        
+<div class="game" id="game">
 
+    <section class="intro" id="intro">
+        <button class="logo-button" id="startButton">
+            <img src="artworks/logo.png" alt="Break It Open">
+        </button>
+    </section>
+
+    <header class="game-header" id="gameHeader" hidden>
+        <div class="level-info">
+            <span id="stageName">THE BUILDING</span>
+        </div>
+
+        <div class="game-controls">
+            <button class="control-button" id="pauseButton">
+                <img src="artworks/pause.png" alt="Pause">
+            </button>
+            <button class="control-button" id="restartButton">
+                <img src="artworks/restart.png" alt="Restart">
+            </button>
+        </div>
+    </header>
+
+    <main class="scene" id="scene">
+        <div class="target-area" id="targetArea">
+            <img class="target" id="building"
+                 src="artworks/building.png" alt="Building">
+
+            <img class="target" id="cardboard"
+                 src="artworks/cardboard.png" alt="Cardboard" hidden>
+
+            <img class="target" id="briefcase"
+                 src="artworks/case.png" alt="Briefcase" hidden>
+        </div>
+
+        <div class="effects" id="effects"></div>
+    </main>
+
+    <nav class="weapon-dock" id="weaponDock" hidden>
+        <button class="weapon-button" data-weapon="bomb">
+            <img src="artworks/dynamites.png" alt="">
+            <span>Bomb</span>
+        </button>
+
+        <button class="weapon-button" data-weapon="timer">
+            <img src="artworks/timebomb.png" alt="">
+            <span>Timer</span>
+        </button>
+
+        <button class="weapon-button" data-weapon="magic">
+            <img src="artworks/magicdyna 1.png" alt="">
+            <span>Magic Dyna</span>
+        </button>
+
+        <button class="weapon-button" data-weapon="hammer">
+            <img src="artworks/hammer.png" alt="">
+            <span>Hammer</span>
+        </button>
+
+        <button class="weapon-button" data-weapon="trident">
+            <img src="artworks/trident.png" alt="">
+            <span>Trident</span>
+        </button>
+
+        <button class="weapon-button" data-weapon="dragon">
+            <img src="artworks/dragon.png" alt="">
+            <span>Dragon</span>
+        </button>
+    </nav>
+
+    <button class="dialogue" id="dialogue" hidden>
+        <img src="artworks/texbox.png" alt="">
+        <span class="dialogue-text" id="dialogueText"></span>
+    </button>
+
+    <section class="pause-menu" id="pauseMenu" hidden>
+        <h2>PAUSED</h2>
+        <button id="resumeButton">RESUME</button>
+        <button id="pauseRestartButton">RESTART</button>
+    </section>
+
+    <section class="game-complete" id="gameComplete" hidden>
+        <button id="finishRestartButton">PLAY AGAIN</button>
+    </section>
+
+</div>
+        
         <script src="script.js"></script>
     </body>
 </html>

@@ -30,7 +30,7 @@ const lines = {
     before: {
         bomb: "Let's try the old fashioned way.",
         timer: "Tick Tick and a tock...",
-        magic: "Let's see what this does.",
+        magic: "Multiplies? I can do that. I think.",
         hammer: "Now that's a hammer. Hope im worthy enough for it.",
         trident: "A little help from the sea? Gotta return poseidon's fork after this.",
         dragon: "This could get messy... RUNNNNN!"

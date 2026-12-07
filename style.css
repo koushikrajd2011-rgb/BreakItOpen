@@ -263,17 +263,6 @@ button {
     font-size: 12px;
 }
 
-.pause-menu button,
-.game-complete button {
-    min-width: 190px;
-    padding: 18px;
-    border: 3px solid #111722;
-    border-radius: 10px;
-    background: #40516b;
-    color: white;
-    font-size: 10px;
-}
-
 @media (max-width: 600px) {
     .weapon-dock {
         gap: 2px;

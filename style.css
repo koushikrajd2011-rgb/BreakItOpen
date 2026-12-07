@@ -73,9 +73,8 @@ button { font-family: inherit; cursor: pointer; }
   width: 68px;
   height: 68px;
   padding: 5px;
-  border: 3px solid #172333;
-  border-radius: 12px;
-  background: #34445a;
+  border: none;
+  background: transparent;
 }
 
 .control-button img {
@@ -198,4 +197,16 @@ button { font-family: inherit; cursor: pointer; }
   .weapon-button { padding: 3px; }
   .weapon-button span { font-size: 5px; }
   .control-button { width: 54px; height: 54px; }
+}
+
+.scene,
+.game-header,
+.weapon-dock {
+  display: none;
+}
+
+.game.started .scene,
+.game.started .game-header,
+.game.started .weapon-dock {
+  display: flex;
 }

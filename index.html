@@ -5,102 +5,96 @@
     </head>
     <body>
 
-<div class="game" id="game">
 
-    <section class="intro" id="intro">
-        <button class="logo-button" id="startButton">
-            <img src="artworks/logo.png" alt="Break It Open">
-        </button>
-    </section>
+<div class="game-layout">
 
-    <header class="game-header" id="gameHeader">
-        <div class="level-info">
-            <span id="stageName">THE BUILDING</span>
-        </div>
+    <main class="game" id="game">
 
-        <div class="game-controls">
-            <button class="control-button" id="pauseButton">
-                <img src="artworks/pause.png" alt="Pause">
-            </button>
-
-            <button class="control-button" id="restartButton">
-                <img src="artworks/restart.png" alt="Restart">
+        <div class="intro" id="intro">
+            <button class="logo-button" id="startButton">
+                <img src="artworks/logo.png">
             </button>
         </div>
-    </header>
 
-    <main class="scene" id="scene">
-        <div class="target-area" id="targetArea">
-            <img class="target" id="building"
-                 src="artworks/building.png" alt="Building">
+        <header class="game-header">
+            <div class="level-info">
+                <span id="stageName">THE BUILDING</span>
+            </div>
 
-            <img class="target" id="cardboard"
-                 src="artworks/cardboard.png" alt="Cardboard" hidden>
+            <div class="game-controls">
+                <button class="control-button" id="pauseButton">
+                    <img src="artworks/pause.png">
+                </button>
+                <button class="control-button" id="restartButton">
+                    <img src="artworks/restart.png">
+                </button>
+            </div>
+        </header>
 
-            <img class="target" id="briefcase"
-                 src="artworks/case.png" alt="Briefcase" hidden>
+        <section class="scene" id="scene">
+            <div class="target-area">
+                <img class="target" id="building" src="artworks/building.png">
+                <img class="target" id="cardboard" src="artworks/cardboard.png" hidden>
+                <img class="target" id="briefcase" src="artworks/case.png" hidden>
+            </div>
+            <div class="effects" id="effects"></div>
+        </section>
+
+        <div class="dialogue" id="dialogue" hidden>
+            <div class="dialogue-text" id="dialogueText"></div>
         </div>
 
-        <div class="effects" id="effects"></div>
+        <div class="pause-menu" id="pauseMenu" hidden>
+            <h2>PAUSED</h2>
+            <button id="resumeButton">RESUME</button>
+            <button id="pauseRestartButton">RESTART</button>
+        </div>
+
+        <div class="game-complete" id="gameComplete" hidden>
+            <h2>YOU DID IT!</h2>
+            <button id="finishRestartButton">PLAY AGAIN</button>
+        </div>
+
     </main>
 
-    <nav class="weapon-dock" id="weaponDock" aria-label="Weapons">
+    <nav class="weapon-dock" id="weaponDock" hidden>
 
-        <button class="weapon-button" data-weapon="bomb">
-            <img class="weapon-box" src="artworks/box.png" alt="">
-            <img class="weapon-icon" src="artworks/dynamites.png" alt="Bomb">
-            <span>Bomb</span>
+        <button class="weapon-button" data-weapon="bomb" data-tip="Gotta use it to know it dude">
+            <img class="weapon-box" src="artworks/box.png">
+            <img class="weapon-icon" src="artworks/dynamites.png">
         </button>
 
-        <button class="weapon-button" data-weapon="timer">
-            <img class="weapon-box" src="artworks/box.png" alt="">
-            <img class="weapon-icon" src="artworks/timebomb.png" alt="Timer bomb">
-            <span>Timer</span>
+        <button class="weapon-button" data-weapon="timer" data-tip="Gotta use it to know it dude">
+            <img class="weapon-box" src="artworks/box.png">
+            <img class="weapon-icon" src="artworks/dynamites.png">
         </button>
 
-        <button class="weapon-button" data-weapon="magic">
-            <img class="weapon-box" src="artworks/box.png" alt="">
-            <img class="weapon-icon" src="artworks/magicdyna 1.png" alt="Magic Dyna">
-            <span>Magic Dyna</span>
+        <button class="weapon-button" data-weapon="magic" data-tip="Gotta use it to know it dude">
+            <img class="weapon-box" src="artworks/box.png">
+            <img class="weapon-icon" src="artworks/dynamites.png">
         </button>
 
-        <button class="weapon-button" data-weapon="hammer">
-            <img class="weapon-box" src="artworks/box.png" alt="">
-            <img class="weapon-icon" src="artworks/hammer.png" alt="Hammer">
-            <span>Hammer</span>
+        <button class="weapon-button" data-weapon="hammer" data-tip="Gotta use it to know it dude">
+            <img class="weapon-box" src="artworks/box.png">
+            <img class="weapon-icon" src="artworks/dynamites.png">
         </button>
 
-        <button class="weapon-button" data-weapon="trident">
-            <img class="weapon-box" src="artworks/box.png" alt="">
-            <img class="weapon-icon" src="artworks/trident.png" alt="Trident">
-            <span>Trident</span>
+        <button class="weapon-button" data-weapon="trident" data-tip="Gotta use it to know it dude">
+            <img class="weapon-box" src="artworks/box.png">
+            <img class="weapon-icon" src="artworks/dynamites.png">
         </button>
 
-        <button class="weapon-button" data-weapon="dragon">
-            <img class="weapon-box" src="artworks/box.png" alt="">
-            <img class="weapon-icon" src="artworks/dragon.png" alt="Dragon">
-            <span>Dragon</span>
+        <button class="weapon-button" data-weapon="dragon" data-tip="Gotta use it to know it dude">
+            <img class="weapon-box" src="artworks/box.png">
+            <img class="weapon-icon" src="artworks/dynamites.png">
         </button>
 
     </nav>
 
-    <button class="dialogue" id="dialogue" hidden>
-        <img src="artworks/texbox.png" alt="">
-        <span class="dialogue-text" id="dialogueText"></span>
-    </button>
-
-    <section class="pause-menu" id="pauseMenu" hidden>
-        <h2>PAUSED</h2>
-        <button id="resumeButton">RESUME</button>
-        <button id="pauseRestartButton">RESTART</button>
-    </section>
-
-    <section class="game-complete" id="gameComplete" hidden>
-        <button id="finishRestartButton">PLAY AGAIN</button>
-    </section>
-
 </div>
-        
-        <script src="script.js"></script>
+
+<script src="script.js"></script>
+
+
     </body>
 </html>

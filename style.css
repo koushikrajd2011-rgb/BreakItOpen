@@ -3,6 +3,7 @@
 
 * {
     box-sizing: border-box;
+    cursor: url("artworks/cursor.png") 4 4, auto !important;
 }
 
 body {
@@ -14,19 +15,27 @@ body {
 
 button {
     font-family: inherit;
-    cursor: pointer;
+    cursor: url("artworks/cursor.png") 4 4, pointer !important;
 }
 
-[hidden] {
-    display: none !important;
+[hidden] { display: none !important; }
+
+.game-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 100vw;
+    height: 100vh;
+    padding: 15px;
 }
 
 .game {
     position: relative;
-    width: min(100vw, 100vh);
-    height: min(100vw, 100vh);
-    margin: auto;
+    width: min(100vh, calc(100vw - 340px));
+    height: min(100vh, calc(100vw - 340px));
     overflow: hidden;
+    flex-shrink: 0;
     background: #79bde9;
 }
 
@@ -36,46 +45,41 @@ button {
     z-index: 10;
     display: grid;
     place-items: center;
-    background: url("artworks/island.png") center / cover;
+    background: #79bde9;
 }
 
 .logo-button {
-    border: none;
-    background: transparent;
+    border: 0;
     padding: 0;
+    background: transparent;
+    animation: logo-bounce 2.2s ease-in-out infinite;
 }
 
 .logo-button img {
-    display: block;
-    width: min(90vw, 700px);
+    width: min(90%, 700px);
     height: auto;
-}
-
-.game-header,
-.scene,
-.weapon-dock {
-    display: none;
-}
-
-.game.started .game-header {
-    display: flex;
-}
-
-.game.started .scene {
     display: block;
 }
 
-.game.started .weapon-dock {
-    display: flex;
+.logo-button:hover img {
+    transform: scale(1.08) rotate(-3deg);
 }
+
+@keyframes logo-bounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-18px) rotate(-3deg); }
+    50% { transform: translateY(0) rotate(2deg); }
+    75% { transform: translateY(-9px) rotate(-2deg); }
+}
+
+.game-header, .scene { display: none; }
+.game.started .game-header { display: flex; }
+.game.started .scene { display: block; }
 
 .game-header {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    right: 20px;
+    inset: 20px 20px auto;
     z-index: 4;
-    display: flex;
     align-items: center;
     justify-content: space-between;
 }
@@ -87,26 +91,18 @@ button {
     text-shadow: 2px 2px #26364b;
 }
 
-
 .game-controls {
-    position: absolute;
-    top: 20px;
-    right: 20px;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 18px;
 }
 
 .control-button {
-    width: 150px;
-    height: 150px;
+    width: 110px;
+    height: 110px;
     padding: 0;
-    border: none;
+    border: 0;
     background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .control-button img {
@@ -143,45 +139,49 @@ button {
 .effects {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     pointer-events: none;
+    z-index: 10;
 }
 
-.attack-effect {
+.effects img {
     position: absolute;
-    width: 60%;
-    height: 65%;
-    top: 45%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    height: auto;
     object-fit: contain;
 }
 
-
 .weapon-dock {
-    position: absolute;
-    z-index: 5;
-    bottom: 2%;
-    left: 50%;
-    transform: translateX(-50%);
-    justify-content: center;
+    position: relative;
+    z-index: 100;
+    display: none;
+    width: min(27vw, 300px);
+    height: min(90vh, 850px);
+    flex-shrink: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
     align-items: center;
-    gap: 8px;
-    width: 97%;
+    justify-items: center;
+    gap: 15px;
 }
+
+.game-layout:has(.game.started) .weapon-dock { display: grid; }
 
 .weapon-button {
     position: relative;
-    width: 16%;
-    max-width: 105px;
+    width: 100%;
+    max-width: 135px;
+    height: 100%;
+    max-height: 180px;
     aspect-ratio: 1;
-    padding: 7px;
+    padding: 10px;
     border: none;
     background: transparent;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    transition: transform .2s, opacity .2s;
 }
 
 .weapon-box {
@@ -189,32 +189,40 @@ button {
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: fill;
+    object-fit: contain;
 }
 
 .weapon-icon {
     position: relative;
     z-index: 1;
-    width: 65%;
-    height: 60%;
+    width: 78%;
+    height: 78%;
     object-fit: contain;
 }
 
-.weapon-button span {
-    position: relative;
-    z-index: 1;
+.weapon-button:hover:not(:disabled) { transform: scale(1.12); }
+.weapon-button:active:not(:disabled) { transform: scale(.92); }
+.weapon-button:disabled { opacity: .35; filter: grayscale(1); }
+
+.weapon-button::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateY(-50%);
+    width: 180px;
     color: white;
-    font-size: 7px;
-    line-height: 1.5;
+    font-size: 8px;
+    line-height: 1.8;
     text-align: center;
-    text-shadow: 1px 2px #172333;
+    text-shadow: 2px 2px #172333;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 5;
 }
 
-.weapon-button:disabled {
-    opacity: 0.35;
-    filter: grayscale(1);
-    cursor: default;
-}
+.weapon-button:hover::after { opacity: 1; }
 
 .dialogue {
     position: absolute;
@@ -224,35 +232,31 @@ button {
     width: 800px;
     height: 500px;
     padding: 100px 140px 120px;
-    border: none;
+    border: 0;
     background: url("artworks/texbox.png") center / 100% 100% no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     z-index: 50;
+    animation: textbox-enter .35s ease-out;
 }
+
+.dialogue img { display: none; }
 
 .dialogue-text {
     position: relative;
     z-index: 51;
     width: 100%;
     color: #222;
-    font-family: "Press Start 2P", monospace;
     font-size: 13px;
     line-height: 2;
     text-align: center;
 }
 
-.dialogue img {
-    display: none;
-}
-
-.pause-menu,
-.game-complete {
+.pause-menu, .game-complete {
     position: absolute;
     inset: 0;
-    z-index: 12;
+    z-index: 60;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -261,29 +265,179 @@ button {
     background: #172333e8;
     color: white;
     font-size: 12px;
+    animation: overlay-enter .3s ease-out;
 }
 
-@media (max-width: 600px) {
-    .weapon-dock {
-        gap: 2px;
-        width: 99%;
-    }
+.pause-menu button, .game-complete button {
+    padding: 15px;
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+    font-size: 10px;
+}
 
+.dragon-summon {
+    width: 85%;
+    height: 100%;
+    right: 0;
+    top: 0;
+    object-fit: cover !important;
+    object-position: right center;
+    animation: dragon-enter 1.4s ease-out forwards;
+}
+
+.dragon-attack {
+    width: 100%;
+    height: 100%;
+    right: 0;
+    top: 0;
+    object-fit: cover !important;
+    object-position: right center;
+    animation: dragon-breath 1.8s ease-out forwards;
+}
+
+@keyframes dragon-enter {
+    from { transform: translateX(75%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes dragon-breath {
+    0% { opacity: 0; transform: translateX(12%); }
+    20% { opacity: 1; transform: translateX(0); }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.attack-effect, .magic-blast, .hammer-impact-frame {
+    left: 50%;
+    top: 50%;
+    width: 65%;
+    height: 65%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+}
+
+.attack-effect { animation: impact .7s ease-out forwards; }
+.magic-blast { animation: magic-blast .8s ease-out forwards; }
+.hammer-impact-frame { animation: impact .25s ease-out forwards; }
+
+@keyframes impact {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.1); }
+    60% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes magic-blast {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.1); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.magic-dyna {
+    width: 24%;
+    left: 50%;
+    top: 50%;
+    object-fit: contain;
+    animation: magic-dyna-flight .85s ease-in forwards;
+}
+
+@keyframes magic-dyna-flight {
+    0% { opacity: 0; transform: translate(-50%, 80%) rotate(-25deg) scale(.6); }
+    30% { opacity: 1; }
+    100% { opacity: 1; transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+.hammer-charge {
+    width: 250px;
+    left: 50%;
+    top: 8%;
+    transform: translateX(-50%);
+    transform-origin: center;
+    animation: hammer-spin-up 2.5s cubic-bezier(.3, 0, .9, .4) forwards;
+}
+
+@keyframes hammer-spin-up {
+    from { transform: translateX(-50%) rotate(0) scale(.7); }
+    to { transform: translateX(-50%) rotate(1800deg) scale(1.15); }
+}
+
+.trident-attack {
+    width: 180px;
+    left: 50%;
+    top: 15%;
+    transform: translateX(-50%);
+    animation: trident-fall .9s ease-in forwards;
+}
+
+@keyframes trident-fall {
+    from { transform: translate(-50%, -100%) rotate(-30deg); }
+    to { transform: translate(-50%, 0) rotate(0); }
+}
+
+.dyna-flight {
+    width: 100px;
+    left: 50%;
+    top: 50%;
+    animation: dyna-fly .7s ease-in forwards;
+}
+
+@keyframes dyna-fly {
+    from { transform: translate(-180px, 100px) rotate(-40deg); opacity: 0; }
+    30% { opacity: 1; }
+    to { transform: translate(-50%, -50%) rotate(360deg); opacity: 1; }
+}
+
+.shake { animation: screen-shake .4s ease-in-out; }
+
+@keyframes screen-shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-7px, 3px); }
+    40% { transform: translate(7px, -3px); }
+    60% { transform: translate(-5px, 2px); }
+    80% { transform: translate(5px, -2px); }
+}
+
+@keyframes textbox-enter {
+    from { opacity: 0; transform: translate(-50%, 35px) scale(.95); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes overlay-enter {
+    from { opacity: 0; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 650px) {
+    body { overflow: auto; }
+    .game-layout {
+        flex-direction: column;
+        gap: 8px;
+        height: auto;
+        min-height: 100vh;
+        padding: 5px;
+    }
+    .game {
+        width: min(100vw, calc(100vh - 220px));
+        height: min(100vw, calc(100vh - 220px));
+    }
+    .weapon-dock {
+        width: 100%;
+        height: 180px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: 1fr;
+        gap: 3px;
+    }
     .weapon-button {
+        width: 100%;
+        max-width: 90px;
+        max-height: 100%;
         padding: 3px;
     }
-
-    .weapon-button span {
-        font-size: 5px;
-    }
-
-    .control-button {
-        width: 54px;
-        height: 54px;
-    }
-
+    .control-button { width: 54px; height: 54px; }
     .dialogue {
         width: 90%;
-        font-size: 8px;
+        height: 40%;
+        padding: 50px 12%;
     }
+    .dialogue-text { font-size: 8px; }
 }

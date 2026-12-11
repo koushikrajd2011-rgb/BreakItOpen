@@ -12,6 +12,4 @@ All you have is a bag with colored dynamites unaware of what great havoc it can 
  - The dynamite you choose is random
  - Feel free to comment and mention how many tries it took you to win the game!
 
-### Use of AI - Only 1-2/4 of css(all values edited by me) and script.js (some taken from my previous games).
-
-# Play here -
+# Play here - https://imnotpro4566.itch.io/break-it-open
